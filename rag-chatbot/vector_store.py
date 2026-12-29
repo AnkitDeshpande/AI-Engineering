@@ -19,10 +19,29 @@ class VectorStore:
             query_embeddings=[embedding_query], n_results=top_k
         )
 
-    def get_document_hash(self, source):
+    def get_document_metadata(self, source):
         results = self.collection.get(where={"source": source}, include=["metadatas"])
 
         if not results["metadatas"]:
             return None
 
-        return results["metadatas"][0].get("file_hash")
+        return results["metadatas"][0]
+
+    def get_document_hash(self, source):
+        metadata = self.get_document_metadata(source)
+
+        if metadata is None:
+            return None
+
+        return metadata.get("file_hash")
+
+    def get_chunking_version(self, source):
+        metadata = self.get_document_metadata(source)
+
+        if metadata is None:
+            return None
+
+        return metadata.get("chunking_version")
+
+    def delete_documents(self, source):
+        self.collection.delete(where={"source": source})

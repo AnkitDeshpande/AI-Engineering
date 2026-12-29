@@ -1,5 +1,4 @@
 import requests
-
 from config import MODEL_NAME, OLLAMA_URL
 
 

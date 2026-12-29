@@ -1,8 +1,90 @@
-.venv/
+
+# ==============================
+# Python
+# ==============================
 __pycache__/
 *.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+wheels/
+*.egg-info/
+.eggs/
+
+# ==============================
+# Virtual Environments
+# ==============================
+.venv/
+venv/
+env/
+ENV/
+
+# ==============================
+# Environment Variables & Secrets
+# ==============================
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ==============================
+# IDEs & Editors
+# ==============================
 .idea/
 .vscode/
+*.swp
+*.swo
+*~
+
+# ==============================
+# Jupyter Notebook
+# ==============================
+.ipynb_checkpoints/
+
+# ==============================
+# Testing & Coverage
+# ==============================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+
+# ==============================
+# Type Checking & Linting
+# ==============================
+.mypy_cache/
+.pyright/
+.ruff_cache/
+
+# ==============================
+# Logs & Temporary Files
+# ==============================
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+
+# ==============================
+# AI / ML Generated Files
+# ==============================
+chroma_db/
+vector_db/
+embeddings/
+models/
+*.pt
+*.pth
+*.onnx
+*.safetensors
+
+# ==============================
+# OS Generated Files
+# ==============================
 .DS_Store
 Thumbs.db

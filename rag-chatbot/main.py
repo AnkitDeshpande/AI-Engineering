@@ -1,4 +1,4 @@
-from chunking import split_text
+from chunking import recursive_split
 from document_utils import get_hash
 from embedding_client import EmbeddingClient
 from ollama_client import OllamaClient
@@ -10,23 +10,33 @@ vectorStore = VectorStore()
 
 file_path = "knowledge.txt"
 
+# Track chunking strategy changes
+CHUNKING_VERSION = "recursive_v1"
+
 # Calculate current file hash
 current_hash = get_hash(file_path)
 
-# Get previously stored hash
+# Get previously stored information
 stored_hash = vectorStore.get_document_hash(file_path)
+stored_version = vectorStore.get_chunking_version(file_path)
 
-if current_hash == stored_hash:
+if current_hash == stored_hash and stored_version == CHUNKING_VERSION:
     print("Document unchanged. Skipping ingestion.")
 
 else:
     print("Document is new or modified. Ingesting...")
 
+    # Remove old chunks
+    vectorStore.delete_documents(file_path)
+
     # Read document
     with open(file_path, "r", encoding="utf-8") as file:
         text = file.read()
 
-    chunks = split_text(text)
+    # Recursive chunking
+    chunks = recursive_split(text, chunk_size=200, overlap=50)
+
+    print(f"Generated {len(chunks)} chunks.")
 
     documents = []
 
@@ -35,10 +45,14 @@ else:
 
         documents.append(
             {
-                "id": f"chunk_{idx}",
+                "id": f"{file_path}::chunk_{idx}",
                 "text": chunk,
                 "embedding": embedding,
-                "metadata": {"source": file_path, "file_hash": current_hash},
+                "metadata": {
+                    "source": file_path,
+                    "file_hash": current_hash,
+                    "chunking_version": CHUNKING_VERSION,
+                },
             }
         )
 
