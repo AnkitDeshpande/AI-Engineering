@@ -1,0 +1,7 @@
+TechNova Solutions is a software development company.
+
+The company specializes in Java, Spring Boot, Python, and AI Engineering.
+
+It uses PostgreSQL and MongoDB for database management.
+
+The company has offices in Bangalore and Pune.
