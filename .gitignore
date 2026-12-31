@@ -88,3 +88,6 @@ models/
 # ==============================
 .DS_Store
 Thumbs.db
+
+# Generated LangChain vector database
+langchain-rag/chromadb/
